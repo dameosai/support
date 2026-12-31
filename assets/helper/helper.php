@@ -19,14 +19,9 @@ if (is_file($centralCfg)) {
     require_once $centralCfg;
 }
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path'     => '/',
-        'secure'   => function_exists('dameos_is_https') ? dameos_is_https() : false,
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
+if (function_exists('dameos_start_session')) {
+    dameos_start_session();
+} elseif (session_status() === PHP_SESSION_NONE) {
     @session_start();
 }
 
