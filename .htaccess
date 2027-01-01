@@ -26,7 +26,6 @@ RewriteRule ^(.+?)/?$ $1.php [L,QSA]
 ErrorDocument 401 https://dameosai.com/system/errors/401
 ErrorDocument 403 https://dameosai.com/system/errors/403
 ErrorDocument 404 https://dameosai.com/system/errors/404
-ErrorDocument 419 https://dameosai.com/system/errors/419
 ErrorDocument 429 https://dameosai.com/system/errors/429
 ErrorDocument 500 https://dameosai.com/system/errors/500
 ErrorDocument 503 https://dameosai.com/system/errors/503
@@ -34,7 +33,6 @@ ErrorDocument 503 https://dameosai.com/system/errors/503
 # Cloudflare-compatible Security Headers
 <IfModule mod_headers.c>
     Header always unset X-Powered-By
-    Header always unset Server
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
