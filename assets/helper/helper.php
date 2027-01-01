@@ -52,6 +52,9 @@ function support_portal_url(string $portal, string $path = ''): string
 
 function support_current_user(): ?array
 {
+    if (function_exists('dameos_sso_current_user')) {
+        return dameos_sso_current_user();
+    }
     $uid = (string) ($_SESSION['auth_user_id'] ?? ($_SESSION['user_id'] ?? ''));
     if ($uid === '') {
         return null;
